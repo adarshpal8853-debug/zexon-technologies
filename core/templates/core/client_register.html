@@ -1,0 +1,91 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | ZEXON Technologies</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+
+<body class="client-auth-page">
+
+    <div class="client-auth-container">
+
+        <div class="client-auth-brand">
+            <h2>ZEXON <span>TECHNOLOGIES</span></h2>
+            <p>INNOVATE • BUILD • DELIVER</p>
+        </div>
+
+        <div class="client-auth-card">
+
+            <div class="client-auth-heading">
+                <span class="client-auth-tag">CLIENT PORTAL</span>
+                <h1>Create Your Account</h1>
+                <p>Register to manage and track your projects.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="client-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="client-auth-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="client-form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <div class="client-help-text">
+                                {{ field.help_text|safe }}
+                            </div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="client-error">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    <div class="client-error">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="client-auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="client-auth-footer">
+                Already have an account?
+                <a href="{% url 'client_login' %}">Login Here</a>
+            </div>
+
+        </div>
+
+        <p class="client-copyright">
+            © 2026 ZEXON Technologies. All Rights Reserved.
+        </p>
+
+    </div>
+
+</body>
+</html>

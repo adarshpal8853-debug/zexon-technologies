@@ -1,0 +1,152 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | ZEXON Technologies</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="brand">
+                ZEXON
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/about/">About</a>
+                <a href="/services/">Services</a>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <section class="contact-page">
+
+        <div class="contact-heading">
+
+            <span>CONTACT ZEXON</span>
+
+            <h1>
+                Let's Build Something
+                <strong>Useful.</strong>
+            </h1>
+
+            <p>
+                Have a business problem, software requirement,
+                or project idea? Tell us about it.
+            </p>
+
+        </div>
+
+
+        <div class="contact-form-box">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel"
+                           name="phone"
+                           placeholder="Enter your phone number">
+                </div>
+
+
+                <div class="form-group">
+                    <label>What do you need?</label>
+
+                    <select name="service">
+
+                        <option value="">
+                            Select a service
+                        </option>
+
+                        <option>
+                            Custom Software
+                        </option>
+
+                        <option>
+                            Web Development
+                        </option>
+
+                        <option>
+                            Mobile App
+                        </option>
+
+                        <option>
+                            School Management Software
+                        </option>
+
+                        <option>
+                            Hospital / Healthcare Software
+                        </option>
+
+                        <option>
+                            Business Management Software
+                        </option>
+
+                        <option>
+                            AI & Automation
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Tell us about your requirement</label>
+
+                    <textarea name="message"
+                              rows="6"
+                              placeholder="Describe your project or problem..."
+                              required></textarea>
+
+                </div>
+
+
+                <button type="submit">
+                    Send Requirement →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

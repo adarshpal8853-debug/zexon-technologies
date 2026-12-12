@@ -1,0 +1,35 @@
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/style.css' %}">
+
+    <title>ZEXON Client Portal</title>
+</head>
+<body>
+
+    <h1>Client Login</h1>
+    <p>Login to access your ZEXON project dashboard.</p>
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="{% url 'client_register' %}">Create Account</a>
+    </p>
+
+</body>
+</html>

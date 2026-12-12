@@ -1,0 +1,155 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Enquiry | ZEXON Technologies</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/style.css' %}">
+</head>
+
+<body>
+
+<section class="enquiry-page">
+
+    <div class="enquiry-container">
+
+        <div class="enquiry-heading">
+            <span class="enquiry-tag">LET'S WORK TOGETHER</span>
+
+            <h1>Send a Project Enquiry</h1>
+
+            <p>
+                Tell us about your idea, business goals and project
+                requirements. Our team will review your information
+                and contact you to discuss the right solution.
+            </p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="enquiry-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="enquiry-form">
+
+            {% csrf_token %}
+
+            <div class="form-section">
+                <h2>01. Client Information</h2>
+                <p>Share your contact and business details.</p>
+
+                <div class="enquiry-grid">
+                    {% for field in form %}
+                        {% if field.name == "name" or field.name == "company" or field.name == "email" or field.name == "phone" or field.name == "location" %}
+                            <div class="enquiry-field">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>02. Project Information</h2>
+                <p>Help us understand what you want to build.</p>
+
+                <div class="enquiry-grid">
+                    {% for field in form %}
+                        {% if field.name == "project_name" or field.name == "project_type" or field.name == "project_status" or field.name == "business_description" %}
+                            <div class="enquiry-field {% if field.name == 'business_description' %}full-width{% endif %}">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>03. Project Requirements</h2>
+                <p>Describe the features and functionality you need.</p>
+
+                <div class="enquiry-grid">
+                    {% for field in form %}
+                        {% if field.name == "problem_statement" or field.name == "required_features" or field.name == "target_users" or field.name == "reference_url" or field.name == "development_scope" %}
+                            <div class="enquiry-field {% if field.name == 'problem_statement' or field.name == 'required_features' %}full-width{% endif %}">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>04. Budget & Timeline</h2>
+                <p>Share your estimated budget and expected schedule.</p>
+
+                <div class="enquiry-grid">
+                    {% for field in form %}
+                        {% if field.name == "budget" or field.name == "start_date" or field.name == "deadline" or field.name == "priority" %}
+                            <div class="enquiry-field">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>05. Additional Details</h2>
+                <p>Add any supporting files or extra instructions.</p>
+
+                <div class="enquiry-grid">
+                    {% for field in form %}
+                        {% if field.name == "attachment" or field.name == "additional_info" or field.name == "contact_method" %}
+                            <div class="enquiry-field {% if field.name == 'additional_info' %}full-width{% endif %}">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <label class="enquiry-consent">
+                <input type="checkbox" required>
+                I confirm that the information provided is correct
+                and I agree to be contacted about this enquiry.
+            </label>
+
+            <button type="submit" class="enquiry-submit">
+                Submit Project Enquiry
+                <span>→</span>
+            </button>
+
+            <p class="enquiry-note">
+                Your project information will be used to review
+                and respond to your enquiry.
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+</body>
+</html>
